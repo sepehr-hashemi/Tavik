@@ -1,6 +1,15 @@
+> English summary: [README → Before and after](README.md#before-and-after-one-film-two-documents) · Part of [Tavik](README.md)
+
+<div dir="rtl">
+
 # سند قدیم در برابر سند جدید تولید فیلم «تخته‌نرد»: تفاوت‌ها و بهینه‌سازی‌ها
 
 Dec 11, 2026 · @Sepehr Hashemi
+
+> **فایل‌هایی که این سند با هم مقایسه می‌کند:**
+> - سند قدیم: [سناریوی اولیه‌ی FILM01](examples/FILM01_takhte-nard/case-study/FILM01_original_scenario_FA.md)
+> - سند جدید: [بسته‌ی تولید FILM01](examples/FILM01_takhte-nard/production-package/FILM01_production_package_FA.md) · [جدول فریم‌های سی سال](examples/FILM01_takhte-nard/production-package/FILM01_thirty_year_frames_FA.md) · [گزارش شش دور ممیزی](examples/FILM01_takhte-nard/production-package/FILM01_audit_and_simulation_FA.md)
+> - روشی که سند جدید با آن ساخته شد: [Tavik](README.fa.md)
 
 ## خلاصه‌ی اجرایی
 
@@ -397,3 +406,5 @@ Dec 11, 2026 · @Sepehr Hashemi
 ```text
 یک ارائه‌ی ۲۰ اسلایدی به فارسی بساز که نشان دهد سند جدید تولید فیلم «تخته‌نرد» چه مزیتی بر سند قدیم دارد. دقیقاً از جدول «نقشه‌ی پیشنهادی ۲۰ اسلاید» پیروی کن: هر ردیف یک اسلاید، با همان عنوان و به همان ترتیب. روی هر اسلاید یک پیام اصلی و حداکثر سه عدد یا شاهد از بخش منبع همان ردیف بیاور. مقایسه‌ها را دوستونی «سند قدیم / سند جدید» نشان بده. لحن حرفه‌ای و بی‌اغراق باشد و اسلاید بیستم بده‌بستان‌ها را صادقانه بگوید.
 ```
+
+</div>

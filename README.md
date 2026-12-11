@@ -2,66 +2,287 @@
 
 **AI models have no memory. Tavik gives them one.**
 
-[فارسی](README.fa.md)
+[فارسی](README.fa.md) · [Before and after (full comparison, Persian)](OLD-VS-NEW.fa.md) · [Sample production package](examples/FILM01_takhte-nard/)
 
-Tavik is a production standard for AI filmmaking. Image and video models forget everything between clips: the face, the light, where the door was. With Tavik, every image is made from a fixed mother image, every clip starts from an approved keyframe, and every prompt repeats the same identity and style blocks word for word.
+Tavik is a production standard for making films with AI image, video, voice and music tools, written so that a large language model can run it. You give the instructions to Claude, ChatGPT, Gemini or any other assistant. It takes your idea, asks the few questions that matter, and returns a complete **production package**: a 20-section document you can follow step by step in Nano Banana, Google Flow, Suno, ElevenLabs, CapCut or whatever tools you use, without guessing at any step.
 
-A principled way to make films with AI image, video, voice and music tools, written so that an LLM can run it. Give the instructions to Claude, ChatGPT, Gemini or another assistant; it takes your idea, asks the questions that matter, and returns a complete production package you can follow step by step, with no guessing.
+Tavik is built on Sepehr Hashemi's guide «راهنمای جامع ساخت ویدیو با هوش مصنوعی» (*A Complete Guide to Making Video with AI*) and on everything learned while making **FILM01 "Takhte-nard"**, a 78-second short whose production package went through six audit rounds before a single clip was generated: **72 issues found, 71 fixed**. The full FILM01 package is in this repository as a sample of what Tavik produces.
 
-The standard comes from Sepehr Hashemi's guide «راهنمای جامع ساخت ویدیو با هوش مصنوعی» (*A Complete Guide to Making Video with AI*) and from the production of **FILM01 "Takhte-nard"** (Backgammon), a 78-second short whose production package went through six audit rounds: 72 issues found, 71 fixed before a single clip was generated. The whole FILM01 package is included as a sample output.
+---
 
-## Why this exists
+## Contents
 
-Most of the quality of an AI video is decided before anyone presses Generate. Image and video models have no memory and re-guess faces, light and layout in every clip. This standard narrows that guessing with:
+- [Before and after: one film, two documents](#before-and-after-one-film-two-documents)
+- [The problem Tavik solves](#the-problem-tavik-solves)
+- [How it works](#how-it-works)
+- [What you get: the production package](#what-you-get-the-production-package)
+- [Quick start](#quick-start)
+- [Core rules](#core-rules)
+- [Scope levels](#scope-levels)
+- [The audit loop](#the-audit-loop)
+- [The FILM01 sample](#the-film01-sample)
+- [Repository structure](#repository-structure)
+- [FAQ](#faq)
+- [Author and license](#author-and-license)
 
-- a fixed pipeline: brief → story → script → audio lock → visual bible → keyframes → animatic → shot list → video → edit → color → sound → QC → export;
-- one approved keyframe per clip, a two-generation limit from each mother image, and no chains of last frames;
-- one action per clip, no text inside generated images, identity and style blocks repeated word for word;
-- frame-accurate timing (every cut and sound event on a whole frame, tempos that divide into whole frames);
-- a phone-first frame with pixel safe zones, and a story that works with the sound off;
-- a list of scenes AI usually breaks, with safer alternatives;
-- an audit loop with eleven simulations and 41 issue patterns taken from real production mistakes.
+---
 
-## What's in the repository
+## Before and after: one film, two documents
 
-| Path | What it is |
+FILM01 was first planned without a method: a creative treatment with a script and prompts. It was then rebuilt with Tavik. Same story, same film. **[Read the full comparison →](OLD-VS-NEW.fa.md)** (Persian; summary below).
+
+| Topic | Old document | New document (Tavik) |
+| --- | --- | --- |
+| Type | Creative treatment and prompt bank, 8 sections | Production package, 20 sections in pipeline order, plus a 31-year frame table and an audit log |
+| Length | 80 s, with an end card | 78 s, loops seamlessly into the first frame; portfolio version with end card 79 s |
+| Timing precision | Seconds with decimals (0:04.5) | Minutes:seconds:frames at 24 fps (00:02:12) |
+| Camera | One locked frame until 1:05, one angle change | Five camera setups on one axis, 17 cuts, 12 angle changes |
+| Video clips | 8 prompts; four shots start from the previous clip's last frame; the most important shot has no start frame | 15 clips, each starting from an approved keyframe |
+| Keyframes | Only the hyperlapse stills | 15 keyframe rows with a two-generation limit, plus 31 yearly frames |
+| Death (the second character) | Walks in, sits, takes the dice from the man's hand, speaks his key lines with a full face | Faceless hooded figure; never walks, never touches anyone; inside the hood there is only darkness |
+| Lip-sync | Death's two key lines with a full face | None for Death; two short lines for the man |
+| Subtitles | English only | Persian and English; SRT with 9 cues |
+| 9:16 safe zone | Rough percentages | Pixel area plus fixed boxes for the key elements, and a guide PNG |
+| Sound | A sound table, designed after the picture | Audio locked before picture; guide track and 175 frame-accurate markers |
+| Plan and budget | None | Dependency order, versions per asset, hours-and-credits log |
+| Quality control | None | 5 viewing passes, 25 likely errors with fixes, 17 seams |
+| Ethics and rights | None | A dedicated section |
+| Audit | None | 6 rounds; 72 issues found, 71 fixed |
+
+Some of the hidden problems the old document had, all caught before production:
+
+- **The story contradicted itself.** Death says "Next year. Same day." but the window showed a different season every year.
+- **Impossible shots.** An 8-second shot sped up 4 to 8 times needs 32 to 64 seconds of raw footage; a video-model clip is 8 seconds.
+- **Quality drift.** Shots 2 to 4 each started from the last frame of the shot before, a chain that degrades at every link.
+- **The riskiest AI moves.** Walking, sitting down, one hand taking dice from another, and the film's key line spoken by a face that needed lip-sync.
+- **Timing that cannot be cut.** Years lasting 1.3 s and 0.7 s are 31.2 and 16.8 frames at 24 fps, so "cut on the clock tick" could never work.
+- **Three different hook texts,** all of which gave the secret away.
+
+The comparison document also lists what was given up, honestly: more video clips (8 → 15), the purity of a single fixed frame, and the old document's more human, less familiar image of Death.
+
+---
+
+## The problem Tavik solves
+
+Most of the quality of an AI video is decided before anyone presses Generate. Image and video models re-guess faces, light and layout in every clip, so a film made of separately generated clips falls apart unless something holds it together. Tavik is that something.
+
+| What goes wrong in AI video | What Tavik does |
 | --- | --- |
-| [`instructions/claude-project/`](instructions/claude-project/) | Full system instructions for a **Claude Project**, sectioned with XML tags |
-| [`instructions/other-llms/AI_Film_Production_Standard_Knowledge_File.md`](instructions/other-llms/AI_Film_Production_Standard_Knowledge_File.md) | The same standard as a **knowledge file** for retrieval, split into 34 self-contained sections (KB-00 to KB-33) |
-| [`instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md`](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) | Short instructions (about 5,300 characters) that go with the knowledge file |
-| [`source/AI_Video_Guide_FA.md`](source/AI_Video_Guide_FA.md) | The original guide the standard is built on (Persian) |
-| [`examples/FILM01_takhte-nard/`](examples/FILM01_takhte-nard/) | Sample output: the full FILM01 production package, helper assets and a before/after case study (Persian, with English prompts) |
+| Faces, costumes and light change between clips | Identity and style blocks repeated word for word; one approved keyframe per clip; one constant costume per character |
+| Quality drifts as clips are chained | No clip starts from another clip's last frame; no image more than two generations from its mother image (ANCHOR) |
+| Objects melt, hands break | One action and at most one camera move per clip; a table of high-risk scenes with safer alternatives |
+| Garbled text and logos | No text inside AI images; all text added in the editor |
+| Lip-sync in Persian and other languages | Dialogue designed off-face where possible; separate voice track; lip-sync only for the few seconds that need it |
+| Cuts off the beat, sound out of sync | Audio locked first; every cut and sound on a whole frame; tempos chosen so beats fall on whole frames |
+| Key information hidden under the Reels buttons | Pixel safe zone, fixed boxes for key elements, a thumbnail-size "squint test" |
+| Credits wasted on clips that get thrown away | Stills and an animatic approved before any video; versions budgeted; hero shots made first |
+| Mistakes discovered after publishing | Audit rounds with 11 simulations and 41 issue patterns from real productions |
 
-## How to use it
+---
 
-**Claude (Projects)**
+## How it works
+
+```mermaid
+flowchart LR
+    A[Your idea] --> B[Intake:<br/>up to 8 questions<br/>with defaults]
+    B --> C[Brief, story,<br/>two-column script]
+    C -->|you approve| D[Audio lock,<br/>visual bible,<br/>characters, locations]
+    D --> E[Keyframes and<br/>animatic]
+    E -->|approval gate| F[Shot list and<br/>prompt bank]
+    F --> G[Plan, edit, color,<br/>sound, QC, publishing]
+    G --> H[Audit rounds and<br/>simulations]
+    H --> I[Production package]
+```
+
+1. **Intake.** The assistant restates your idea in one sentence and asks at most eight questions (purpose, platform, length, audience, style, dialogue, your tools, your assets and budget), each with a default. Say "you decide" and it proceeds with the defaults and lists its assumptions.
+2. **Build in stages.** Brief, story and script come first for your approval, then the rest of the package in pipeline order.
+3. **Audit.** Before delivery it reads the whole package, runs simulations, fixes what it finds and logs every issue with evidence.
+4. **Iterate.** Change anything and it updates every dependent section. Send it a generated image or clip and it checks it against that frame's acceptance criterion.
+
+The assistant answers in your language. Prompts for image, video and music generators are always written in English, because the models follow English more precisely.
+
+---
+
+## What you get: the production package
+
+| # | Section | What it contains |
+| --- | --- | --- |
+| 1 | Creative brief | Goal, audience, message, feeling, tone, format, tools, CTA, success metrics, and the project's non-negotiable rules |
+| 2 | Story and structure | Logline, story engine, act table with timecodes, hook, rewatch layers, an ending designed for the platform |
+| 3 | Two-column script | Picture and sound side by side, every event timecoded, subtitles |
+| 4 | Reference audio and rhythm grid | Audio-lock order, frame-exact grid, key sound points, music prompt |
+| 5 | Visual bible | World, style block (three candidates to test), palette, light, texture, constants and variables |
+| 6 | Characters | Identity blocks, ageing table, behavior rules, reference sheet |
+| 7 | Location and props | Mother plate (ANCHOR), top-down map, key props and what never changes |
+| 8 | Frame and safe zone | Pixel safe zone, fixed boxes for key elements, depth staging, squint test |
+| 9 | Storyboard, keyframes, animatic | Keyframe table with generations and acceptance criteria, animatic v1 and v2, approval gate |
+| 10 | Camera language and shot list | Camera setups, axis and continuity rules, cut table, shot list with status |
+| 11 | Prompt bank | Fixed constraints; image, edit and video prompt structures; a usage line and a fallback per shot |
+| 12 | Production plan | Dependency order, versions and budget, hours-and-credits log, naming and folders |
+| 13 | Dialogue, voice, lip-sync | Line table with diacritics and transliteration, voice design, lip-sync route |
+| 14 | Editing and compositing | Track layout, step by step, effect recipes, shortcuts |
+| 15 | Upscale, color, grain | Fixed order, grade table, protecting elements from the grade |
+| 16 | Sound design and mix | Timecoded sound table, layers, levels, −14 LUFS |
+| 17 | Quality control | Five viewing passes, likely-errors table, seam checklist, flash safety |
+| 18 | Export and publishing | Export specs, hook A/B test, captions, publishing plan, metrics with decision rules |
+| 19 | Ethics and rights | AI label, consent, music rights, honest advertising |
+| 20 | Production checklist | A tickable checklist with this film's IDs |
+
+Files and assets are named `FILMxx_<ID>_v<version>.<ext>`, with scene and shot IDs (`SC01_SH03`), characters (`CH01`), locations (`LOC01`), keyframes (`KF_B1`) and dialogue lines (`L4`), so every file can be traced back to the document.
+
+---
+
+## Quick start
+
+### Claude (Projects)
+
 1. Create a Project.
-2. Paste the whole of `AI_Film_Production_Assistant_Claude_Project_Instructions.md` into the Project instructions, or add it to the Project knowledge and write one line in the instructions: *Follow AI_Film_Production_Assistant_Claude_Project_Instructions.md in the Project knowledge for every request.*
-3. Start a chat with your idea.
+2. Paste the whole of [`AI_Film_Production_Assistant_Claude_Project_Instructions.md`](instructions/claude-project/AI_Film_Production_Assistant_Claude_Project_Instructions.md) into the Project instructions.
+   Or add the file to the Project knowledge and write one line in the instructions: *Follow AI_Film_Production_Assistant_Claude_Project_Instructions.md in the Project knowledge for every request.*
+3. Open a chat in the Project and describe your idea.
 
-**Custom GPT, Gemini Gem, NotebookLM or any assistant with file retrieval**
-1. Paste `AI_Film_Production_Assistant_Short_Instructions.md` into the instructions field.
-2. Upload `AI_Film_Production_Standard_Knowledge_File.md` as a knowledge file.
-3. Start a chat with your idea.
+### ChatGPT (Custom GPT), Gemini (Gem) and other assistants with knowledge files
 
-The assistant replies in your language. Prompts for image, video and music generators are always written in English.
+1. Create a custom assistant.
+2. Paste [`AI_Film_Production_Assistant_Short_Instructions.md`](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) (about 5,300 characters) into its instructions field.
+3. Upload [`AI_Film_Production_Standard_Knowledge_File.md`](instructions/other-llms/AI_Film_Production_Standard_Knowledge_File.md) as a knowledge file. It is split into 34 self-contained sections (KB-00 to KB-33) so retrieval finds the right part.
+4. Describe your idea.
 
-**What you get:** a 20-section production package (brief, story, two-column script, reference audio and rhythm grid, visual bible, characters, locations, frame and safe zone, keyframes and animatic, camera language and shot list, prompt bank, production plan and budget, dialogue and lip-sync, editing, upscale and color, sound and mix, QC, export and publishing, ethics, checklist), followed by an audit log. A Quick level covers short reels; Standard and Full levels cover longer and narrative work. The assistant can also audit a script or production document you already have.
+### API or any chat without custom assistants
+
+Use the Claude Project instructions file as the system prompt, or paste it at the start of the conversation.
+
+### What to type first
+
+Anything from one sentence to a full script works. For example: *"A 30-second reel for a small café: the first coffee of the morning, warm and quiet, for Instagram."* The assistant will confirm the idea, ask what is missing, and start with the brief. If you already have a script or a production document, ask it to **audit** the document first; it will return an issue table with evidence and then a corrected version.
+
+---
+
+## Core rules
+
+The full list has 22 rules. The ones that change results the most:
+
+- **Pipeline order.** Nothing is finalized before the stage before it is approved.
+- **Audio before picture.** Shot lengths are fixed by the locked audio.
+- **No video before the animatic is approved.** Stills are cheap; video is not.
+- **One approved keyframe per clip.** Never start from another clip's last frame; never more than two generations from the mother image.
+- **One action per clip.** "Walks in, turns, picks up a cup and speaks" is four shots.
+- **No text inside AI images.** Every image prompt ends with `No text anywhere.`
+- **Verbatim blocks.** Style and identity blocks, and every fixed project constraint, repeated word for word in every prompt where they apply.
+- **Frame-relative directions.** "Toward the right edge of the frame", never "his left".
+- **Whole frames.** Every cut and sound event on a whole frame; beat spacing = fps × 60 ÷ BPM must be a whole number.
+- **Phone first.** Emotional moments in medium close-up or close-up, key information inside the safe zone, a story that works with the sound off.
+- **A fallback for every shot.** If the tool fails, the plan already says what to do.
+- **Honesty.** Real faces and voices only with written consent; no invented products, food or prices for real businesses; the AI label stays on.
+
+---
+
+## Scope levels
+
+| Level | When | What the package covers | Audit rounds |
+| --- | --- | --- | --- |
+| Quick | A reel or ad up to 20 s, no dialogue | 12 of the 20 sections | 1 |
+| Standard | 20–60 s, or short dialogue | All 20 sections at medium depth | 2 |
+| Full | Narrative film, client project, flagship portfolio piece | All 20 sections in full, keyframe table, helper files | 3 or more |
+
+---
+
+## The audit loop
+
+Every round: read the whole package → find issues → simulate → fix and update everything that refers to the fix. Each issue is logged with evidence: a number, a quote or a calculation.
+
+| Simulation | What it catches |
+| --- | --- |
+| Story logic | A promise in the dialogue that the picture breaks |
+| Time grid | Fractional lengths; sound events out of sync with their frames |
+| Speech timing | Lines that run past their subtitle or a cut |
+| Frame geometry | Key elements overlapping or hidden under the platform interface |
+| Sightlines | Someone hidden behind something on the top-down map |
+| Phone viewer | Weak hook, dead moments, messages lost without sound, frozen frames that should move |
+| Maker | Shots with no fallback; references that do not exist yet |
+| Prompt consistency | Missing constraints, unfilled placeholders, synonyms instead of verbatim blocks |
+| Image generations | Keyframes three or more generations deep |
+| Cut list | Gaps, overlaps, angle changes missing from the cut table, subtitles crossing cuts |
+| Change tracking | Tables and checklists still describing an old version |
+
+The knowledge file also lists 41 issue patterns, each a real mistake from FILM01, generalized so the assistant can look for it in any project.
+
+---
 
 ## The FILM01 sample
 
-| Folder | Contents |
+**FILM01 "Takhte-nard" (Backgammon).** On his thirtieth birthday, in a traditional Iranian teahouse, a man makes a deal with Death: one game of backgammon on this same day every year; if he wins, he lives one more year. He wins thirty years in a row, and in those thirty years, without once turning around, he loses his whole life. The line that must stay: «سی سال بردی. سی سال باختی.» (*"You won thirty years. You lost thirty years."*)
+
+| | |
 | --- | --- |
-| `production-package/` | The production package (20 sections), the 31-year frame table, and the audit log of all six rounds |
-| `assets/` | A 78-second guide audio track (left channel rhythm, right channel a beep on every event), 175 frame-accurate editor markers, bilingual subtitles (SRT) and the 9:16 safe-zone guide image |
-| `case-study/` | The original scenario written before the standard, and a document comparing the two |
+| Format | 78 s, 9:16, 1080×1920, 24 fps, Persian dialogue, Persian and English subtitles |
+| Style | Dutch Golden Age oil painting with chiaroscuro |
+| Structure | 17 cuts in 5 camera setups; a 30-second hyperlapse of 30 yearly frames |
+| Generation | 15 video clips, 15 keyframe rows, 31 yearly frames, about 185 planned generations |
+| Timing | Years of 32 / 24 / 16 frames on a 90 / 120 / 180 BPM clock; 720 frames = exactly 30 s |
+| Audit | 6 rounds, 72 issues found, 71 fixed |
 
-FILM01 is in Persian. Its generator prompts are in English and can be read on their own.
+| File | What it is |
+| --- | --- |
+| [Production package](examples/FILM01_takhte-nard/production-package/FILM01_production_package_FA.md) | All 20 sections |
+| [Thirty-year frames](examples/FILM01_takhte-nard/production-package/FILM01_thirty_year_frames_FA.md) | The 31 yearly frames: calendar and price-board text, exact frame ranges, Death's window, period, source image, age, notebooks, family at the door |
+| [Audit and simulation log](examples/FILM01_takhte-nard/production-package/FILM01_audit_and_simulation_FA.md) | Every round, every issue, its evidence and its fix |
+| [Guide audio track](examples/FILM01_takhte-nard/assets/FILM01_GUIDE_temp_track.wav) | 78 s; left channel the clock and heartbeat, right channel a beep on every event |
+| [Editor markers](examples/FILM01_takhte-nard/assets/FILM01_markers.csv) | 175 frame-accurate markers |
+| [Subtitles](examples/FILM01_takhte-nard/assets/FILM01_subtitles_FA_EN.srt) | Persian and English, including two sound captions for muted viewers |
+| [Safe-zone guide](examples/FILM01_takhte-nard/assets/FILM01_safe_zone_guide_1080x1920.png) | The 9:16 frame with the safe zone and key-element boxes |
+| [Original scenario](examples/FILM01_takhte-nard/case-study/FILM01_original_scenario_FA.md) | The document written before Tavik |
+| [Old vs new](OLD-VS-NEW.fa.md) | The full comparison |
 
-## Notes
+The FILM01 documents are in Persian; their generator prompts are in English and can be read on their own.
 
-- Tool names (Nano Banana, Google Flow, ElevenLabs, Suno, CapCut) are examples; tools change every few months, the principles do not. Check features, limits and prices in your own tools.
-- The instruction files have not yet been tested inside every assistant listed above. If something does not work as described, open an issue.
-- No license has been chosen yet, so all rights are reserved by the author until one is added.
+---
 
-Author: Sepehr Hashemi
+## Repository structure
+
+```text
+Tavik/
+├── README.md                     English overview (this file)
+├── README.fa.md                  Persian overview
+├── OLD-VS-NEW.fa.md              Old vs new document for FILM01 (Persian)
+├── instructions/
+│   ├── claude-project/
+│   │   └── AI_Film_Production_Assistant_Claude_Project_Instructions.md
+│   └── other-llms/
+│       ├── AI_Film_Production_Standard_Knowledge_File.md
+│       └── AI_Film_Production_Assistant_Short_Instructions.md
+├── source/
+│   └── AI_Video_Guide_FA.md      The guide Tavik is built on (Persian)
+└── examples/
+    └── FILM01_takhte-nard/
+        ├── README.md
+        ├── production-package/   Package, 30-year frames, audit log
+        ├── assets/               Guide track, markers, subtitles, safe-zone PNG
+        └── case-study/           The original scenario
+```
+
+---
+
+## FAQ
+
+**Do I need Claude?** No. Tavik works with any assistant that accepts instructions; Claude Projects get the full instructions file, other assistants get the short instructions plus the knowledge file.
+
+**Does the assistant make the video?** No. It writes the plan, the prompts and the specifications. You generate the images, clips and audio in your own tools and edit them.
+
+**Is it only for Persian films?** No. The instructions are in English and the assistant replies in your language. Persian-specific advice (lip-sync, diacritics, right-to-left text in editors) is included because the first film was Persian.
+
+**Which tools does it assume?** None in particular. Nano Banana, Google Flow, ElevenLabs, Suno and CapCut appear as examples; the method does not depend on them. Check features, limits and prices in your own tools.
+
+**Is it overkill for a 15-second reel?** Use the Quick level: 12 sections and one audit round.
+
+**Can it check a script I already have?** Yes. Ask for an audit; you get an issue table with evidence and then a corrected version.
+
+**Has it been tested in every assistant?** Not yet. If something does not work as described, open an issue with the assistant you used and what happened.
+
+---
+
+## Author and license
+
+Created by **Sepehr Hashemi**.
+
+No license has been added yet, so all rights are reserved by the author until one is. If you want to use or adapt Tavik, open an issue.
