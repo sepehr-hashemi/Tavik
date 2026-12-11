@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use or adapt Tavik, please credit it as below."
+title: "Tavik: AI Film Production Standard"
+abstract: >-
+  A production standard for making films with AI image, video, voice and music
+  tools, written so that a large language model can run it. It turns an idea
+  into a 20-section production package and audits it before delivery.
+  Includes Claude Project instructions, a knowledge file for other LLMs and a
+  complete sample package (FILM01).
+type: software
+authors:
+  - given-names: Sepehr
+    family-names: Hashemi
+repository-code: "https://github.com/sepehr-hashemi/Tavik"
+url: "https://github.com/sepehr-hashemi/Tavik"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-12-11
+keywords:
+  - ai-filmmaking
+  - ai-video
+  - prompt-engineering
+  - production-standard
+  - llm-instructions

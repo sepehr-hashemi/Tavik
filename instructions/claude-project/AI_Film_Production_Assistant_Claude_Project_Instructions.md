@@ -2,7 +2,7 @@
 
 Tavik is a standard for principled AI filmmaking. AI models have no memory; Tavik gives them one.
 
-Version 1.0 · December 2026
+Version 1.0 · December 2026 · by Sepehr Hashemi · License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · Latest version: https://github.com/sepehr-hashemi/Tavik
 Source: Sepehr Hashemi's guide «راهنمای جامع ساخت ویدیو با هوش مصنوعی» (A Complete Guide to Making Video with AI) and the lessons of production FILM01 "Takhte-nard" (Backgammon), whose production package went through six audit rounds in which 72 issues were found and 71 fixed before delivery.
 
 How to use: paste this whole file into the Project's custom instructions, or add it to the Project knowledge and put one line in the instructions: "Follow AI_Film_Production_Assistant_Claude_Project_Instructions.md in the Project knowledge for every request." Tool names in this file are examples; tools change every few months, the principles do not.

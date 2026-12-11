@@ -2,7 +2,9 @@
 
 **AI models have no memory. Tavik gives them one.**
 
-[فارسی](README.fa.md) · [Before and after (full comparison, Persian)](OLD-VS-NEW.fa.md) · [Sample production package](examples/FILM01_takhte-nard/)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Sample: CC BY-NC-ND 4.0](https://img.shields.io/badge/Sample-CC%20BY--NC--ND%204.0-lightgrey.svg)](examples/FILM01_takhte-nard/LICENSE) ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-blue.svg)
+
+[فارسی](README.fa.md) · [How to use](HOW-TO-USE.md) · [Old vs new](OLD-VS-NEW.md) · [Sample package](examples/FILM01_takhte-nard/) · [Download ZIP](https://github.com/sepehr-hashemi/Tavik/archive/refs/heads/main.zip)
 
 Tavik is a production standard for making films with AI image, video, voice and music tools, written so that a large language model can run it. You give the instructions to Claude, ChatGPT, Gemini or any other assistant. It takes your idea, asks the few questions that matter, and returns a complete **production package**: a 20-section document you can follow step by step in Nano Banana, Google Flow, Suno, ElevenLabs, CapCut or whatever tools you use, without guessing at any step.
 
@@ -10,8 +12,22 @@ Tavik is built on Sepehr Hashemi's guide «راهنمای جامع ساخت وی
 
 ---
 
+## Start here
+
+| I want to | Go to |
+| --- | --- |
+| Use Tavik in my assistant (about 5 minutes) | **[How to use Tavik](HOW-TO-USE.md)**: which file goes where, three ways to copy it, and first messages ready to paste |
+| See what difference it makes | **[Old vs new](OLD-VS-NEW.md)**: the same film planned without a method and with Tavik ([Persian original](OLD-VS-NEW.fa.md)) |
+| See a complete sample of what it produces | **[FILM01 sample package](examples/FILM01_takhte-nard/)**: all 20 sections, the audit log and the ready files |
+| Copy the instructions right now | [Claude Project instructions](instructions/claude-project/AI_Film_Production_Assistant_Claude_Project_Instructions.md) · [Short instructions](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) · [Knowledge file](instructions/other-llms/AI_Film_Production_Standard_Knowledge_File.md). Open one and press **Copy raw file** (the two-squares button above the text) |
+| Download everything | [ZIP of the whole repository](https://github.com/sepehr-hashemi/Tavik/archive/refs/heads/main.zip) |
+| Reuse or adapt Tavik | [License](#license): free to use, adapt and use commercially, with credit |
+
+---
+
 ## Contents
 
+- [Start here](#start-here)
 - [Before and after: one film, two documents](#before-and-after-one-film-two-documents)
 - [The problem Tavik solves](#the-problem-tavik-solves)
 - [How it works](#how-it-works)
@@ -23,13 +39,13 @@ Tavik is built on Sepehr Hashemi's guide «راهنمای جامع ساخت وی
 - [The FILM01 sample](#the-film01-sample)
 - [Repository structure](#repository-structure)
 - [FAQ](#faq)
-- [Author and license](#author-and-license)
+- [License](#license)
 
 ---
 
 ## Before and after: one film, two documents
 
-FILM01 was first planned without a method: a creative treatment with a script and prompts. It was then rebuilt with Tavik. Same story, same film. **[Read the full comparison →](OLD-VS-NEW.fa.md)** (Persian; summary below).
+FILM01 was first planned without a method: a creative treatment with a script and prompts. It was then rebuilt with Tavik. Same story, same film. **[Read the full comparison →](OLD-VS-NEW.md)** ([Persian original](OLD-VS-NEW.fa.md)); the summary is below.
 
 | Topic | Old document | New document (Tavik) |
 | --- | --- | --- |
@@ -134,6 +150,8 @@ Files and assets are named `FILMxx_<ID>_v<version>.<ext>`, with scene and shot I
 
 ## Quick start
 
+The short version is below. **[How to use Tavik](HOW-TO-USE.md)** has the step-by-step setup for each assistant, three ways to copy the files (including on a phone), first messages ready to paste, and a troubleshooting table.
+
 ### Claude (Projects)
 
 1. Create a Project.
@@ -144,7 +162,7 @@ Files and assets are named `FILMxx_<ID>_v<version>.<ext>`, with scene and shot I
 ### ChatGPT (Custom GPT), Gemini (Gem) and other assistants with knowledge files
 
 1. Create a custom assistant.
-2. Paste [`AI_Film_Production_Assistant_Short_Instructions.md`](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) (about 5,300 characters) into its instructions field.
+2. Paste [`AI_Film_Production_Assistant_Short_Instructions.md`](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) (about 5,400 characters) into its instructions field.
 3. Upload [`AI_Film_Production_Standard_Knowledge_File.md`](instructions/other-llms/AI_Film_Production_Standard_Knowledge_File.md) as a knowledge file. It is split into 34 self-contained sections (KB-00 to KB-33) so retrieval finds the right part.
 4. Describe your idea.
 
@@ -232,7 +250,7 @@ The knowledge file also lists 41 issue patterns, each a real mistake from FILM01
 | [Subtitles](examples/FILM01_takhte-nard/assets/FILM01_subtitles_FA_EN.srt) | Persian and English, including two sound captions for muted viewers |
 | [Safe-zone guide](examples/FILM01_takhte-nard/assets/FILM01_safe_zone_guide_1080x1920.png) | The 9:16 frame with the safe zone and key-element boxes |
 | [Original scenario](examples/FILM01_takhte-nard/case-study/FILM01_original_scenario_FA.md) | The document written before Tavik |
-| [Old vs new](OLD-VS-NEW.fa.md) | The full comparison |
+| [Old vs new](OLD-VS-NEW.md) ([Persian](OLD-VS-NEW.fa.md)) | The full comparison |
 
 The FILM01 documents are in Persian; their generator prompts are in English and can be read on their own.
 
@@ -244,7 +262,12 @@ The FILM01 documents are in Persian; their generator prompts are in English and 
 Tavik/
 ├── README.md                     English overview (this file)
 ├── README.fa.md                  Persian overview
-├── OLD-VS-NEW.fa.md              Old vs new document for FILM01 (Persian)
+├── HOW-TO-USE.md                 Setup, copying and first messages (English)
+├── HOW-TO-USE.fa.md              The same in Persian
+├── OLD-VS-NEW.md                 Old vs new document for FILM01 (English)
+├── OLD-VS-NEW.fa.md              The same in Persian (original)
+├── LICENSE                       CC BY 4.0 (the method)
+├── CITATION.cff                  How to cite Tavik
 ├── instructions/
 │   ├── claude-project/
 │   │   └── AI_Film_Production_Assistant_Claude_Project_Instructions.md
@@ -256,6 +279,7 @@ Tavik/
 └── examples/
     └── FILM01_takhte-nard/
         ├── README.md
+        ├── LICENSE               CC BY-NC-ND 4.0 (the sample)
         ├── production-package/   Package, 30-year frames, audit log
         ├── assets/               Guide track, markers, subtitles, safe-zone PNG
         └── case-study/           The original scenario
@@ -279,10 +303,30 @@ Tavik/
 
 **Has it been tested in every assistant?** Not yet. If something does not work as described, open an issue with the assistant you used and what happened.
 
+**Can I use Tavik for paid client work?** Yes. The method is under CC BY 4.0, which allows commercial use as long as you credit Tavik where you share or publish the method itself.
+
+**Do I have to credit Tavik in the films I make?** No. The films you make with Tavik are yours.
+
+**Can I translate Tavik or build my own version?** Yes, with credit. Say what you changed.
+
 ---
 
-## Author and license
+## License
 
-Created by **Sepehr Hashemi**.
+Created by **Sepehr Hashemi**. Copyright © 2026 Sepehr Hashemi.
 
-No license has been added yet, so all rights are reserved by the author until one is. If you want to use or adapt Tavik, open an issue.
+| Part | License | You may |
+| --- | --- | --- |
+| **The method**: `instructions/`, `source/`, the READMEs, `HOW-TO-USE` | [CC BY 4.0](LICENSE) | Copy, share, translate, adapt and use, also commercially, as long as you credit Tavik, link the license and say if you changed it |
+| **The FILM01 sample**: `examples/` and `OLD-VS-NEW` | [CC BY-NC-ND 4.0](examples/FILM01_takhte-nard/LICENSE) | Read, study and share unchanged with credit; no commercial use and no adapted versions, such as making your own version of this film |
+| **Films you make with Tavik** | Yours | No credit required |
+
+To credit Tavik, copy this line:
+
+```text
+Tavik by Sepehr Hashemi, https://github.com/sepehr-hashemi/Tavik, licensed under CC BY 4.0
+```
+
+Use the **Cite this repository** button on the repository page for academic formats.
+
+Product names such as Claude, ChatGPT, Gemini, Nano Banana, Google Flow, Suno, ElevenLabs and CapCut belong to their owners. They are mentioned only as examples of tools; Tavik is not affiliated with or endorsed by any of them.
