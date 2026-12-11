@@ -1,0 +1,176 @@
+frame,timecode_24fps,event
+24,00:01:00,clock tick
+48,00:02:00,clock tock
+60,00:02:12,CUT A>B + L1 Death: vaghtesheh
+72,00:03:00,clock tick
+96,00:04:00,clock tock
+120,00:05:00,CUT B>I insert
+120,00:05:00,clock tick
+126,00:05:06,tap 1
+138,00:05:18,tap 2
+144,00:06:00,clock tock
+150,00:06:06,CUT I>B + L2 Death
+168,00:07:00,clock tick
+192,00:08:00,clock tock
+216,00:09:00,clock tick
+236,00:09:20,man exhale
+240,00:10:00,clock tock
+252,00:10:12,L3 man: ghabul
+264,00:11:00,clock tick
+288,00:12:00,CUT B>A + heartbeat starts
+480,00:20:00,CUT A>I + heartbeat stops / last checker
+498,00:20:18,CUT I>A + L4 Death
+548,00:22:20,flicker (4 frames)
+552,00:23:00,SH04b empty chair (Flow from ANCHOR)
+558,00:23:06,door close = door shudder on frame 6 of SH04b
+576,00:24:00,SH05a night (A)
+576,00:24:00,clock tick
+600,00:25:00,clock tock
+624,00:26:00,clock tick
+648,00:27:00,clock tock
+672,00:28:00,CUT A>T + page flip
+672,00:28:00,clock tick
+696,00:29:00,clock tock
+720,00:30:00,birds
+720,00:30:00,clock tick
+744,00:31:00,CUT T>A + SH06 hyperlapse / setar 1.0x
+744,00:31:00,clock tick
+744,00:31:00,year 1376 start
+748,00:31:04,1376 baby cry (family 1/3)
+756,00:31:12,Death in 1376
+760,00:31:16,clock tock
+776,00:32:08,clock tick
+776,00:32:08,year 1377 start
+788,00:32:20,Death in 1377
+792,00:33:00,clock tock
+808,00:33:16,clock tick
+808,00:33:16,year 1378 start
+820,00:34:04,Death in 1378
+824,00:34:08,clock tock
+840,00:35:00,clock tick
+840,00:35:00,year 1379 start
+852,00:35:12,Death in 1379
+856,00:35:16,clock tock
+872,00:36:08,clock tick
+872,00:36:08,year 1380 start
+878,00:36:14,1380 single hand clap (family 2/3)
+884,00:36:20,Death in 1380
+888,00:37:00,clock tock
+904,00:37:16,clock tick
+904,00:37:16,year 1381 start
+916,00:38:04,Death in 1381
+920,00:38:08,clock tock
+936,00:39:00,clock tick
+936,00:39:00,year 1382 start
+948,00:39:12,Death in 1382
+952,00:39:16,clock tock
+968,00:40:08,clock tick
+968,00:40:08,year 1383 start
+980,00:40:20,Death in 1383
+984,00:41:00,clock tock
+1000,00:41:16,clock tick
+1000,00:41:16,year 1384 start
+1012,00:42:04,Death in 1384
+1016,00:42:08,clock tock
+1032,00:43:00,clock tick
+1032,00:43:00,year 1385 start
+1044,00:43:12,Death in 1385
+1048,00:43:16,clock tock
+1064,00:44:08,clock tick
+1064,00:44:08,decade 2 / setar 1.3x
+1064,00:44:08,year 1386 start
+1073,00:44:17,Death in 1386
+1076,00:44:20,clock tock
+1088,00:45:08,clock tick
+1088,00:45:08,year 1387 start
+1097,00:45:17,Death in 1387
+1100,00:45:20,clock tock
+1112,00:46:08,clock tick
+1112,00:46:08,year 1388 start
+1121,00:46:17,Death in 1388
+1124,00:46:20,clock tock
+1136,00:47:08,clock tick
+1136,00:47:08,year 1389 start
+1145,00:47:17,Death in 1389
+1148,00:47:20,clock tock
+1160,00:48:08,1390 fluorescent hum on
+1160,00:48:08,clock tick
+1160,00:48:08,year 1390 start
+1169,00:48:17,Death in 1390
+1172,00:48:20,clock tock
+1184,00:49:08,clock tick
+1184,00:49:08,year 1391 start
+1193,00:49:17,Death in 1391
+1196,00:49:20,clock tock
+1208,00:50:08,clock tick
+1208,00:50:08,year 1392 start
+1217,00:50:17,Death in 1392
+1220,00:50:20,clock tock
+1232,00:51:08,clock tick
+1232,00:51:08,year 1393 start
+1241,00:51:17,Death in 1393
+1244,00:51:20,clock tock
+1256,00:52:08,clock tick
+1256,00:52:08,year 1394 start
+1265,00:52:17,Death in 1394
+1268,00:52:20,clock tock
+1280,00:53:08,clock tick
+1280,00:53:08,year 1395 start
+1289,00:53:17,Death in 1395
+1292,00:53:20,clock tock
+1304,00:54:08,clock tick
+1304,00:54:08,decade 3 / setar 2.0x
+1304,00:54:08,year 1396 start
+1310,00:54:14,Death in 1396
+1312,00:54:16,clock tock
+1320,00:55:00,clock tick
+1320,00:55:00,year 1397 start
+1326,00:55:06,Death in 1397
+1328,00:55:08,clock tock
+1336,00:55:16,1398 baby laugh replaces tock (family 3/3)
+1336,00:55:16,clock tick
+1336,00:55:16,year 1398 start
+1342,00:55:22,Death in 1398
+1352,00:56:08,clock tick
+1352,00:56:08,year 1399 start
+1358,00:56:14,Death in 1399
+1360,00:56:16,clock tock
+1368,00:57:00,clock tick
+1368,00:57:00,year 1400 start
+1374,00:57:06,Death in 1400
+1376,00:57:08,clock tock
+1384,00:57:16,1401 hum off (LED)
+1384,00:57:16,clock tick
+1384,00:57:16,year 1401 start
+1390,00:57:22,Death in 1401
+1392,00:58:00,clock tock
+1400,00:58:08,clock tick
+1400,00:58:08,year 1402 start
+1406,00:58:14,Death in 1402
+1408,00:58:16,clock tock
+1416,00:59:00,clock tick
+1416,00:59:00,year 1403 start
+1422,00:59:06,Death in 1403
+1424,00:59:08,clock tock
+1432,00:59:16,clock tick
+1432,00:59:16,year 1404 start
+1438,00:59:22,Death in 1404
+1440,01:00:00,clock tock
+1448,01:00:08,1405 all sound cut
+1448,01:00:08,year 1405 start
+1454,01:00:14,"Death appears, stays"
+1454,01:00:14,Death in 1405
+1464,01:01:00,SH07a (A)
+1500,01:02:12,CUT A>B + L5 old man
+1560,01:05:00,CUT B>L on silence
+1620,01:07:12,L6 Death
+1668,01:09:12,CUT L>B + L7 Death
+1728,01:12:00,CUT B>L + SH09 hand
+1776,01:14:00,lid thud / black
+1784,01:14:08,flicker buzz
+1798,01:14:22,door close
+1824,01:16:00,latch click + SDH caption 8
+1834,01:16:10,breath
+1846,01:16:22,die roll + SDH caption 9
+1860,01:17:12,die stops
+1872,01:18:00,END / loop to SH01 dice rattle
