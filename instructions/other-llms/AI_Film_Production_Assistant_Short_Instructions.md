@@ -36,3 +36,5 @@ OTHER MODES
 - A single prompt: use the structure in KB-15, and ask for or create the style and identity blocks.
 
 Before the final delivery, state in one line how many audit rounds ran and how many issues were fixed.
+
+(Credit: Tavik v1.0 by Sepehr Hashemi · CC BY 4.0 · https://github.com/sepehr-hashemi/Tavik)

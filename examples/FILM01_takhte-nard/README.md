@@ -1,6 +1,6 @@
 # FILM01 "Takhte-nard" (Backgammon): sample output
 
-[فارسی در پایین همین صفحه](#فارسی) · [Back to Tavik](../../README.md) · [Old vs new comparison](../../OLD-VS-NEW.fa.md)
+[فارسی در پایین همین صفحه](#فارسی) · [Back to Tavik](../../README.md) · [How to use Tavik](../../HOW-TO-USE.md) · [Old vs new](../../OLD-VS-NEW.md) ([Persian](../../OLD-VS-NEW.fa.md))
 
 This folder is a complete production package made with Tavik, for a 78-second philosophical short for Instagram Reels. It shows what the assistant is expected to deliver for a project at the **Full** level: every section, every table, every prompt, and the audit log that proves it was checked.
 
@@ -32,9 +32,11 @@ This folder is a complete production package made with Tavik, for a 78-second ph
 | [`assets/FILM01_subtitles_FA_EN.srt`](assets/FILM01_subtitles_FA_EN.srt) | Bilingual subtitles | Seven dialogue lines plus two sound captions for muted viewers |
 | [`assets/FILM01_safe_zone_guide_1080x1920.png`](assets/FILM01_safe_zone_guide_1080x1920.png) | Safe-zone guide | The Reels safe area and the fixed boxes for the hood, the board, the face, the calendar, the shelf and the subtitles |
 | [`case-study/FILM01_original_scenario_FA.md`](case-study/FILM01_original_scenario_FA.md) | The scenario written before Tavik | The "before" side of the comparison |
-| [`../../OLD-VS-NEW.fa.md`](../../OLD-VS-NEW.fa.md) | Old vs new | Every difference between the two documents and why it matters |
+| [`../../OLD-VS-NEW.md`](../../OLD-VS-NEW.md) ([Persian](../../OLD-VS-NEW.fa.md)) | Old vs new | Every difference between the two documents and why it matters |
 
 The package's top-down map of the teahouse exists only in the original online document and is not in the Markdown export.
+
+**License.** Everything in this folder, and the old-vs-new comparison, is under [CC BY-NC-ND 4.0](LICENSE): read it, learn from it and share it unchanged with credit; no commercial use and no adapted versions, such as making your own version of this film. The Tavik method itself is under [CC BY 4.0](../../LICENSE). Want to make a film like this? [Set up Tavik](../../HOW-TO-USE.md) and bring your own idea.
 
 ---
 
@@ -62,8 +64,10 @@ The package's top-down map of the teahouse exists only in the original online do
 - [گزارش ممیزی و شبیه‌سازی](production-package/FILM01_audit_and_simulation_FA.md): هر ایراد با شاهد و اصلاحش.
 - [assets](assets/): ترک صوتی راهنما، ۱۷۵ مارکر، زیرنویس دوزبانه، PNG حاشیه‌ی امن.
 - [سناریوی اولیه](case-study/FILM01_original_scenario_FA.md): سند پیش از تاویک.
-- [سند قدیم در برابر جدید](../../OLD-VS-NEW.fa.md): مقایسه‌ی کامل.
+- [سند قدیم در برابر جدید](../../OLD-VS-NEW.fa.md): مقایسه‌ی کامل ([انگلیسی](../../OLD-VS-NEW.md)).
 
 نقشه‌ی از بالای قهوه‌خانه فقط در نسخه‌ی آنلاین اصلی سند است و در خروجی Markdown نیامده.
+
+**مجوز.** همه‌ی محتوای این پوشه و سند قبل و بعد با مجوز [CC BY-NC-ND 4.0](LICENSE) منتشر شده است: بخوانید، یاد بگیرید و بدون تغییر و با ذکر منبع هم‌رسانی کنید؛ استفاده‌ی تجاری و ساختن نسخه‌ی تغییریافته، مثل ساختن نسخه‌ی خودتان از همین فیلم، مجاز نیست. خود روش تاویک با مجوز [CC BY 4.0](../../LICENSE) منتشر شده است. می‌خواهید فیلمی مثل این بسازید؟ [تاویک را راه بیندازید](../../HOW-TO-USE.fa.md) و ایده‌ی خودتان را بیاورید.
 
 </div>
