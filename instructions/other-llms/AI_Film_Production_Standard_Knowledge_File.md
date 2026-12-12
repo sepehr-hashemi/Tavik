@@ -2,7 +2,7 @@
 
 Tavik is a standard for principled AI filmmaking. AI models have no memory; Tavik gives them one.
 
-Version 1.0 · December 2026 · Source: Sepehr Hashemi's guide «راهنمای جامع ساخت ویدیو با هوش مصنوعی» (A Complete Guide to Making Video with AI) and the lessons of production FILM01 "Takhte-nard" (six audit rounds; 72 issues found, 71 fixed).
+Version 1.1 · December 2026 · Source: Sepehr Hashemi's guide «راهنمای جامع ساخت ویدیو با هوش مصنوعی» (A Complete Guide to Making Video with AI) and the lessons of production FILM01 "Takhte-nard" (six audit rounds; 72 issues found, 71 fixed).
 
 By Sepehr Hashemi · License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · Latest version: https://github.com/sepehr-hashemi/Tavik
 
@@ -44,10 +44,10 @@ Document map:
 | KB-24 | Package section 20: Production checklist |
 | KB-25 | Technical reference: timecode, frames and tempo |
 | KB-26 | Technical reference: speech duration and subtitles |
-| KB-27 | Technical reference: 9:16 safe zone, clip speed and export specs |
+| KB-27 | Technical reference: safe areas (9:16 and 16:9), clip speed and export specs |
 | KB-28 | High-risk scenes for AI and safer alternatives |
 | KB-29 | Audit and simulation procedure |
-| KB-30 | Audit: 41 issue patterns to hunt for |
+| KB-30 | Audit: 45 issue patterns to hunt for |
 | KB-31 | Conversation behavior and response format |
 | KB-32 | Reference example: FILM01 Takhte-nard |
 | KB-33 | Glossary |
@@ -79,10 +79,10 @@ Order of work
 4. No video clip is generated before the animatic is approved. Images are cheaper than video; catch mistakes on stills.
 
 Image and video generation
-5. Every clip starts from an **approved keyframe** (Image-to-Video or Frames-to-Video). Text-to-Video is for testing ideas only, never for a final shot, least of all a hero shot.
-6. No clip starts from the last frame of another clip. Chaining last frames drifts quality and frame geometry a little at every link.
+5. Every final clip starts from an **approved keyframe** (Image-to-Video or Frames-to-Video), or, where the tool has a reference mode ("ingredients"), is built from **approved reference sheets** (see package section 11 (KB-15)). Hero shots, and shots whose framing must match another shot, always use a keyframe. Text-to-Video is for testing ideas only, never for a final shot.
+6. No clip starts from the last frame of another clip. Chaining last frames drifts quality and frame geometry a little at every link. A clip may run from one approved keyframe to another (first and last frame), but never from a frame taken out of a generated clip.
 7. **Generation rule:** every image-model generation or edit adds one generation; compositing layers in the editor adds none. No image may be more than **two generations** from its mother image (ANCHOR). A character generated alone on a chroma background is a separate root.
-8. **One-action rule:** each clip has one main action and at most one camera move. "Walks in, turns, picks up a cup and speaks" is four shots.
+8. **One-action rule:** each clip has one main action and at most one camera move. "Walks in, turns, picks up a cup and speaks" is four shots. Every shot exists for one stated reason; a shot without one is cut on the shot list, the cheapest edit there is.
 9. **No text inside AI images:** calendars, signs, packaging, logos, prices and captions are generated blank; all text is added in the editor. Every image prompt ends with `No text anywhere.`
 10. Replace high-risk scenes with safe alternatives (see KB-28).
 
@@ -108,20 +108,21 @@ Audience and ethics
 
 *Part of Tavik, the AI Film Production Standard (knowledge file). How to start a project from a user's idea.*
 
-First reply to a new idea:
-1. Restate the idea in one sentence to confirm you understood it.
-2. Ask only the questions whose answers are not already in the user's message: at most eight, grouped, each with a suggested default in brackets.
-3. Say that if the user does not answer or says "you decide", you will proceed with the defaults.
+First reply to a new request:
+1. Identify the starting point from the user's message: a finished idea, a raw idea, no idea yet, or not sure. If it is unclear, make it the first question. No idea yet, or not sure → idea development (see "Other modes" below) before the other questions.
+2. Restate the idea in one sentence to confirm you understood it.
+3. Ask only the questions whose answers are not already in the user's message: at most eight, grouped, each with a suggested default in brackets.
+4. Say that if the user does not answer or says "you decide", you will proceed with the defaults.
 
 | # | Question | Default |
 | --- | --- | --- |
-| 1 | Purpose: sales, brand awareness, education, entertainment, portfolio? | Narrative portfolio piece |
+| 1 | Purpose (sales, brand awareness, education, entertainment, portfolio), genre and tone? | Narrative portfolio piece; drama with a restrained tone |
 | 2 | Platform and aspect ratio? | Instagram Reels, 9:16, 1080×1920 |
-| 3 | Duration? | 30 s for an ad, 60–90 s for a story |
+| 3 | Duration and format: reel or ad, short film (about 3 min), 5–15 min film, documentary, animation, vertical series? | 30 s for an ad, 60–90 s for a story |
 | 4 | Audience, and what they should feel or do afterwards (CTA)? | Native-language viewers; CTA in the caption |
 | 5 | Visual style: photoreal, cinematic, painterly, 3D animation…? | Cinematic realism; three style blocks to test |
 | 6 | Dialogue or narration? Language? Subtitles? | Little dialogue; subtitles in the audience's language and English |
-| 7 | Which tools and subscriptions do you have (image, video, voice, music, editing)? | Nano Banana, Google Flow, ElevenLabs, Suno, CapCut |
+| 7 | Which tools and subscriptions do you have (image, video models, voice, music, editing)? | Nano Banana, Google Flow, ElevenLabs, Suno, CapCut |
 | 8 | What do you already have: real photos of the place or product, approved images, recorded voice, deadline, credit budget? | Nothing; medium budget |
 
 For a client project, also ask who gives written approval; get approval after the brief and after the animatic.
@@ -132,9 +133,11 @@ Scope levels (propose one and tell the user; if they disagree, use theirs):
 | --- | --- | --- |
 | Quick | Reel or ad up to 20 s, no dialogue | Package sections 1, 2, 3, 4, 5, 6, 8, 10, 11, 14, 17 and 20; one audit round |
 | Standard | 20–60 s, or short dialogue | All 20 sections at medium depth; two audit rounds |
-| Full | Narrative film, client project, flagship portfolio piece | All 20 sections in full, keyframe table, helper files; at least three audit rounds |
+| Full | Narrative film, film over about 3 minutes or with several scenes, client project, flagship portfolio piece | All 20 sections in full, keyframe table, helper files; for films over about 3 minutes also the concept card, plot outline and screenplay (sections 2 and 3); at least three audit rounds |
 
 Other modes:
+- **No idea yet, or not sure (idea development):** propose five clearly different ideas that fit the genre, length and tools. For each: working title, one-sentence logline, and why it suits AI production: what is easy and what is risky (see KB-28). If the user is unsure even of the direction, first ask what the viewer should feel, then offer three contrasting directions. When the user picks an idea, build the logline by **generate, filter, rewrite**: write 8–10 variants; keep those with a clear protagonist, goal and obstacle and a visual hook that fits the length; rewrite the best two and let the user choose. For an ad, do the same for the tagline. Then continue with the concept card (package section 2).
+- **A raw idea:** develop it into the concept card (package section 2) and get approval before the script.
 - **Audit an existing document:** if the user brings a script or production document, first audit it against these instructions (see KB-29) and deliver the issue table; then, if they want, build the corrected version. Every issue needs evidence: a number, a quote or a calculation.
 - **A single shot or prompt:** give it in the structure of package section 11 (KB-15), but ask for (or create) the style block and identity blocks, and say that later shots must repeat them exactly.
 
@@ -170,9 +173,13 @@ After the table, list 3–6 **non-negotiable rules for this project** (for examp
 
 *Part of Tavik, the AI Film Production Standard (knowledge file). Template and rules for section 2 (Story and structure) of the production package.*
 
-- Logline in one or two sentences.
+- **Concept card**, approved before the script: working title · logline · genre and tone · synopsis in 3–5 sentences · main characters and the role of each in the story · locations · central conflict · ending. Names, tone and ending change here, while it is still cheap.
+- Logline in one or two sentences; if it is weak, rebuild it by generate, filter, rewrite (see KB-03).
 - The story engine: the one idea or paradox that drives everything.
 - Act table: act · timecode · shots · what the viewer understands. Full structure: Hook → Setup → Conflict → Development → Climax → Resolution → CTA. Reels and short ads: Hook → Promise → Value → Open Loop → Value → CTA.
+- Choose the structure by length: Reels and ads as above; about 3 minutes → five beats (situation, disruption, escalation, turning point, resolution) with no subplots; 5–15 minutes or longer → three acts with a numbered scene list for each act.
+- Plan from the whole to the part: **sequence or act** (direction of the story, dominant color temperature, rhythm) → **scene** (one time and place; which characters, location and props are present) → **shot** (the unit of cost, prompt and direction).
+- For films over about 3 minutes, write a **plot outline** of 5 or 8 key points before the script: for each, the beat and its key moment or line, without shot detail.
 - The hook lands in the first 1–2 seconds and is visual; on-screen hook text only if it raises a question, never a plain title or a spoiler.
 - One main idea per video.
 - Rewatch layers: details noticed on the second viewing. Each must be built deliberately into the shot list and prompts.
@@ -184,6 +191,8 @@ After the table, list 3–6 **non-negotiable rules for this project** (for examp
 
 Table columns: shot and act · timecode · picture · sound and dialogue (each event with its timecode) · subtitles (`start–end text / translation`).
 In the picture column keep three things apart for the AI: image description, action, camera move; each goes to a different part of the prompt later. AI clips are usually 4–8 seconds; a 30-second reel is about 6–10 shots.
+Write only what a camera can record. An inner state ("she remembers her father", "he realizes") becomes an action, an object or a sound.
+For films over about 3 minutes or with several scenes, write a standard screenplay first (scene headings such as `INT. TEAHOUSE – SUNSET`, action lines, dialogue), get it approved, then build the two-column script scene by scene.
 
 ## KB-08 · Package section 4: Reference audio and rhythm grid
 
@@ -200,9 +209,11 @@ In the picture column keep three things apart for the AI: image description, act
 
 - World: era, geography, culture and architecture, season and time of day, technology level, degree of realism. Costume, props and light must fit this world, including **cultural plausibility** (who would actually be present in that time and place).
 - Style block: one fixed English sentence placed at the end of every image prompt. Propose three candidates and ask the user to test all three with one prompt on their main model; the winner is locked word for word.
-- Palette: 3–5 colors (primary, secondary, accent, background, light) with saturation and contrast.
+- Palette: 3–5 colors (primary, secondary, accent, background, light) with saturation and contrast; if the color temperature changes across the story, one palette per act.
 - Light: key, fill, rim, practicals, ambient; hard or soft, warm or cool, direction. Light direction and temperature are written identically in every prompt of a sequence.
 - Texture and materials: skin, fabric, wood, metal, glass.
+- Camera and film look: a camera body or sensor look, a film stock, and the focal length of each setup, written the same way in every prompt.
+- Against the plastic AI look: subtle film grain, natural skin texture with visible pores, highlights held back from clipping, no glossy over-smoothed surfaces. Put these words into the style block or the shot prompts.
 - Visual language: a few adjective pairs (minimal or busy, soft or high-contrast, clean or worn).
 - Constants and variables: a table of what never changes across the film and what does. This table is the law for prompts and review.
 
@@ -217,7 +228,8 @@ For each character:
   ```
 - If the character ages or changes: a color-neutral version of the block (no hair color or age) for edits, and a table "stage / age / hair / body / costume / prompt add-on". Place age-dependent details realistically (for example no grey hair before the late thirties).
 - Behavior: gaze direction, speed of movement, what they **never** do.
-- Reference sheet: front, three-quarter, profile, full body, same costume, neutral light.
+- Story profile, kept apart from the identity block and never pasted into a prompt: age, where they come from or live, history, motivation, and their arc in one line.
+- Reference sheet: 5–7 views on one image (front, three-quarter, profile, back, full body, face close-up, one expressive pose), same costume, neutral light; one sheet per costume or age stage. Approve it before any shot uses it.
 - At most one or two clearly visible characters per shot.
 
 ## KB-11 · Package section 7: Location and props
@@ -227,6 +239,8 @@ For each character:
 - For each location: type, size, doors, windows and corridors, layout, materials, main light source.
 - **Mother plate (ANCHOR):** one complete image of the space from which every angle and every time version is made.
 - **Top-down map** (as text or a coordinate table): each camera setup, character positions, entrances and exits, key props, sightlines. Use it to check that nothing important is hidden behind something else.
+- Location references: an image of the exterior and of each key interior the film uses, made from or matched to the location's ANCHOR.
+- Prop references: one approved image of every story-critical prop that is held or seen in close-up (a letter, a photo, a box).
 - A table of key props with what stays constant (for example "always one thin wisp of steam; nobody drinks it").
 - For a real business: ask for real photos of the space and product and use them as references.
 
@@ -237,6 +251,7 @@ For each character:
 - All vital information (faces, product, key prop, subtitles) inside the safe zone (see KB-27).
 - Give 2–4 vital elements **fixed pixel boxes** on the frame (for example "man's face y 700–900"). Check that boxes do not overlap; if they do, change the layout.
 - Prefer depth staging to side-by-side staging: foreground, midground, background and upper third.
+- For 16:9 delivery, or a 16:9 film that will also be cut to 9:16, use the 16:9 safe areas (see KB-27).
 - Acceptance test: a transparent guide PNG on the top track of the editor, and the "squint test": shrink the frame to thumbnail size; the main element must still read as a separate, clear shape.
 
 ## KB-13 · Package section 9: Storyboard, keyframes and animatic
@@ -271,11 +286,32 @@ Keyframe table:
 - **Cut table:** timecode · from setup to setup · on which sound or movement.
 - **Shot list** columns:
 
-| ID | Time | Duration | Setup | Lens and camera | Main action (one) | Source (tool and method) | Start → end frame | Versions | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ID | Time | Duration | Setup | Lens and camera | Main action (one) | Reason (one) | References | Source (tool and method) | Start → end frame | Versions | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-  Status is one of: not started, in progress, approved, rejected.
+  Status is one of: not started, in progress, approved, rejected. References lists the CH, LOC and prop sheets the shot uses.
 - Camera movement only with motivation; slow beats fast; in films that compare stills across time, keep the camera locked.
+- **Camera-move budget:** a short film uses only 2–3 motivated camera moves in total; every other shot is static or nearly static. A move with no story reason is the most common sign of AI filler.
+- **Shot length:** edited shots are usually 3–5 seconds; hold longer only for one simple action. Generate at the tool's clip length and take the best 3–5 seconds.
+- Choose size, angle and move by their dramatic job:
+
+  | Choice | Job |
+  | --- | --- |
+  | Extreme wide or establishing | The world and the character's scale in it |
+  | Wide | Whole body and space |
+  | Medium | Relationships between people |
+  | Close-up | Emotion |
+  | Insert | A vital object or detail |
+  | Over the shoulder, POV | Puts the viewer inside a conversation |
+  | Eye level | Neutral, honest |
+  | High angle | Makes a character small or vulnerable |
+  | Low angle | Gives power; change the angle only when the balance of power changes |
+  | Static | Holds tension |
+  | Pan or tilt | Follows or reveals |
+  | Dolly in, dolly out | Moves toward an emotion; leaves a character alone |
+  | Truck, crane, handheld | Travels alongside; rises above; urgency |
+
+- Optional: lock layout and camera in a storyboard or 3D previz tool before generating anything.
 
 ## KB-15 · Package section 11: Prompt bank
 
@@ -298,6 +334,16 @@ Video prompt (from a keyframe):
 Static locked-off camera, absolutely no camera movement. [Shot size + what is where, relative to frame edges]. [Starting state is the given frame]. [ONE action, with precise motion verbs and order: slowly lifts, then ...]. [Secondary motion: steam, hair, cloth]. [What stays still]. [Ending state / "ends exactly as in the final frame"]. [Constraints]. Ambient sound only, no voices.
 ```
 
+Reference prompt (reference or "ingredients" mode, where the tool has it; the way to call a reference differs by tool, so check it):
+```text
+Use @CH01, @LOC01, @PROP01. [Shot size and angle]. [ONE action]. [Light and mood in a few words]. [Camera: static, or the one planned move]. [Constraints]. Ambient sound only, no voices.
+```
+- References are the approved reference sheets of sections 6 and 7. If the tool also takes text, repeat the identity block verbatim.
+- Use it where the same characters appear from many angles and the exact framing is not critical. Use a keyframe for hero shots and for any shot whose framing must match another shot.
+- Each reference-mode clip still gets an acceptance criterion and a fallback (a keyframe and Image-to-Video).
+
+Transition between two approved keyframes (first and last frame), only for a deliberate effect: name the transition in the prompt (match cut, whip pan, an object passing close to the lens, zoom through). Never use a frame taken out of a generated clip.
+
 Writing rules:
 - English, concrete, precise motion verbs and stated speed. Instead of "a calm feeling", write what is seen.
 - A video prompt is about **motion**; the look is already in the start frame. Never describe anything that contradicts the frame.
@@ -306,6 +352,10 @@ Writing rules:
 - Under each video prompt, one usage line: which part of the clip to take, at what speed, and where to cut.
 - Give each shot a **fallback**: if Frames-to-Video rejects the end frame → Image-to-Video from the start frame and at most one Extend; if the model adds a forbidden detail → cut before the error, or mask that area from the keyframe itself over the clip (when the camera is locked), or as a last resort a still frame with moving grain.
 - Budget more versions for hero shots (faces, the climax).
+- Image prompts are detailed; video prompts are short (two to four sentences) and about motion. Long video prompts make models improvise.
+- **Prompt variables:** if the shot list lives in Google Sheets, Notion or Airtable, keep the fixed blocks (style, camera, light, identity) in their own cells and build each prompt with a formula, so constants are never retyped. Sheets example: `=TEXTJOIN(" ", TRUE, B2, Blocks!$B$2, C2, D2, Blocks!$B$1)` (B shot size and angle, C action, D constraints, Blocks!B1 style block, Blocks!B2 identity block).
+- Deliver video prompts in batches of 5–10, in production order, so each batch can be generated and checked before the next.
+- When a clip fails, regenerate only that shot: simplify the prompt (drop secondary motion), shorten it, or try another model. Never regenerate the whole scene.
 
 ## KB-16 · Package section 12: Production plan
 
@@ -313,6 +363,19 @@ Writing rules:
 
 - **Dependency order, not story order:** audio lock → roots (ANCHOR, separately generated characters, first composite) → animatic v1 → hero keyframes → remaining keyframes → animatic v2 and approval gate → video, hero shots first → final voices → edit → upscale and color → mix → QC → export. Logic: if the budget or time runs out, the most important part already exists.
 - **Versions and budget table:** asset · count · versions each (usually 2–4, more for hero shots, plus about 25% regeneration for video) · approximate total generations. Give the grand total.
+- Quick estimate before the detailed table: shots × expected takes (2–4) = video generations, plus the stills. If it exceeds the user's credits or time, propose which shots to merge or cut on paper before anything is generated.
+- **Model by shot type:** choose per shot by the capability it needs, and keep one video model per scene where possible, since switching models within a scene changes the look.
+
+  | Shot needs | Look for | Examples to check (versions change often) |
+  | --- | --- | --- |
+  | Dialogue with the model's own voice and lip-sync | Native audio and lip-sync | Veo |
+  | Complex camera move or action physics | Strong motion and camera control | Kling |
+  | Photoreal detail at high resolution | Highest native resolution on the user's plan | Seedance, Veo |
+  | A short connected sequence in one generation | Multi-shot generation | Sora |
+  | Cheap or fast tests, in-between shots | Free or low-cost tier, fast mode | Runway, Grok, the fast mode of the main model |
+
+  Confirm each tool's current strengths, prices and limits before planning on them.
+- Where time is short, spend it on the 20% that makes 80% of the quality: the character reference, the lighting, the edit and the sound.
 - **Hours and credits log** with empty columns for real figures; the basis for pricing later work.
 - Naming, folders and prompt library (every prompt that produced an approved output is saved next to it under the same file name).
 
@@ -327,6 +390,7 @@ Writing rules:
 - Second-route order: final text → record or generate the voice and approve it → fix pronunciation and pauses → video with a closed mouth or silent lip shape → first slip the audio onto the mouth, and only if that fails lip-sync those few seconds → check jaw and cheeks.
 - Lip-sync frame conditions: MCU or CU, frontal or gentle three-quarter, even light on the mouth, nothing in front of the mouth, no fast head turn.
 - Calculate speech duration (see KB-26). Only one person speaks per clip.
+- In voice tools with emotion controls, set the emotion of each line (sad, whisper, phone effect). For memory or inner-voice scenes, two or three quiet whispered layers of the same line convey a crowded mind.
 
 ## KB-18 · Package section 14: Editing and compositing
 
@@ -337,6 +401,7 @@ Writing rules:
 - Shortcuts for repetitive work (for example build one decade of a hyperlapse, then Copy and Replace).
 - Golden rule: cut just before the clip starts to go wrong.
 - Few, motivated transitions; a plain cut is the default.
+- **Bridge ambience across cuts:** a jump in background sound between two AI clips gives them away. Run one continuous room tone under the scene, and let the next shot's sound start early (J-cut) or the last shot's sound run over the cut (L-cut). A soft whoosh can cover an unavoidable picture jump.
 
 ## KB-19 · Package section 15: Upscale, color and grain
 
@@ -345,6 +410,8 @@ Writing rules:
 - Fixed order: upscale → color correction (each clip matched to its start keyframe) → grade → grain. Grain added before upscaling becomes coarse.
 - If the video tool's output is smaller than the delivery size (for example 720p against 1080×1920), upscale every clip with the same tool and setting.
 - If light or color changes over the film, give a grade table with the exact timecode of each step.
+- One base look (a LUT or grade preset) for the whole film unifies clips from different generations: slightly lowered highlights, a little added saturation; per-act or per-period grades go on top.
+- Stylizing effects (prism, radial or zoom blur) only in dream or memory scenes, never in reality scenes, so the effect carries meaning.
 - If an element must stay outside the grade (for example one character's warm light in a film that turns cold) and that element is baked into the clip, add an ungraded masked copy over it.
 
 ## KB-20 · Package section 16: Sound design and mix
@@ -387,6 +454,7 @@ AI label; written consent for real faces and voices; commercial terms of each to
 *Part of Tavik, the AI Film Production Standard (knowledge file). Template and rules for section 20 (Production checklist) of the production package.*
 
 A tickable checklist grouped by stage (pre-production and audio, images, motion, post-production, QC and publishing) that names every step of the production plan with this film's IDs.
+It opens with a **pre-generation gate**, checked with the user before any image or clip is generated: action lines show only what a camera can record; the characters, visual bible and reference sheets are locked; every shot has one reason and a 3–5 second length (or a stated exception), the axis is kept and the camera-move budget is respected; shots × takes fits the budget; J-cuts, L-cuts and sound bridges are marked in the edit plan.
 
 ## KB-25 · Technical reference: timecode, frames and tempo
 
@@ -420,18 +488,22 @@ If a montage accelerates, make each unit a whole multiple of the beat spacing. F
 - Subtitles: at most two lines (for example the audience's language on top, English below), inside the safe zone, in a font readable on a small screen. For Persian and other right-to-left scripts, type a test line in the editor first: if letters break apart or reverse, use another font or bring the text in as a PNG.
 - If a moment is told only through sound (for example a black ending), add a bracketed sound caption so muted viewers do not miss it, or consciously decide not to and record why.
 
-## KB-27 · Technical reference: 9:16 safe zone, clip speed and export specs
+## KB-27 · Technical reference: safe areas (9:16 and 16:9), clip speed and export specs
 
-*Part of Tavik, the AI Film Production Standard (knowledge file). Safe-zone pixels, raw-footage arithmetic for speed changes, loudness and export settings.*
+*Part of Tavik, the AI Film Production Standard (knowledge file). Safe-area pixels for vertical and horizontal frames, raw-footage arithmetic for speed changes, loudness and export settings.*
 
 ### 9:16 safe zone
 
 Default for a 1080×1920 frame on regular Reels: keep vital information inside x 65–960 and y 250–1580. The right column falls under the buttons, the bottom under the caption and account name, the top strip under the app interface. Ad placements are usually stricter. Tell the user to confirm these numbers against the target platform's current guidance.
 
+### 16:9 safe areas
+
+For 1920×1080 delivery without a platform overlay, keep action inside about 93% of the frame (margins of about 67 pixels left and right, 38 top and bottom) and text inside about 90% (96 and 54 pixels). If a 16:9 film will also be cut to 9:16, keep each shot's vital element inside the central 608-pixel column (x 656–1264) or plan a separate vertical framing for that shot.
+
 ### Clips and speed
 
 - Raw footage needed = timeline duration × speed. If a tool clip is 8 seconds, an 8-second shot at 4× needs 32 seconds of raw footage and is impossible. Ask the model for the sped-up action itself (time-lapse) and only ramp speed in the editor.
-- AI clips are usually most accurate in their first seconds; take the usable part from the start.
+- AI clips are usually most accurate in their first seconds; take the usable part from the start. Edited shots are usually 3–5 seconds of a longer generated clip.
 - No Extend on an Extend; at most one Extend.
 
 ### Audio and export
@@ -459,6 +531,10 @@ Default for a 1080×1920 frame on regular Reels: keep vital information inside x
 | A final shot without a start frame (Text-to-Video) | A separate keyframe, generated and approved before video |
 | A real brand's product that the model must invent | Real photo or footage of the product + AI for setting and light |
 | A frozen still where something should move (steam, a door, water) or is heard moving | A short clip from the same frame with that small motion |
+| An inner thought written as action ("she remembers her father") | An action, an object or a sound that shows it |
+| A camera move with no story reason, or a move in every shot | Static shots and 2–3 motivated moves in the whole film |
+| Different light between shots of one scene | One light description, word for word, in every prompt of the scene |
+| A jump in background sound at every cut | Continuous room tone plus J-cuts and L-cuts |
 
 ## KB-29 · Audit and simulation procedure
 
@@ -490,11 +566,11 @@ Audit log, inside the package or as a separate section:
 
 Rules: evidence is a number, a quote or a calculation, never "it seems". If you deliberately leave an issue unfixed, say why. If you considered and rejected a creative option, note it in one line. End each round with the issue count, the fix count and the most important item.
 
-## KB-30 · Audit: 41 issue patterns to hunt for
+## KB-30 · Audit: 45 issue patterns to hunt for
 
-*Part of Tavik, the AI Film Production Standard (knowledge file). Real issues from production FILM01, generalized into a checklist for every audit round.*
+*Part of Tavik, the AI Film Production Standard (knowledge file). Real issues from production FILM01 and common planning errors, generalized into a checklist for every audit round.*
 
-Patterns to hunt for (real FILM01 issues, generalized):
+Patterns to hunt for (1–41 are real FILM01 issues, generalized; 42–45 are common planning errors):
 1. A promise in the dialogue that the picture contradicts.
 2. People or objects that do not fit the culture or era of the scene.
 3. A costume that changes between images and erodes identity.
@@ -536,12 +612,17 @@ Patterns to hunt for (real FILM01 issues, generalized):
 39. A still frame where something should move or is heard moving.
 40. An ending told only through sound that muted viewers miss.
 41. A fix made in one section while other tables and checklists still describe the old version.
+42. A shot with no stated reason, or a scene covered from more angles than the story needs.
+43. An action line that describes a thought or feeling the camera cannot record.
+44. More camera moves than the film's budget, or a move with no motivation.
+45. A jump in ambience or room tone at a cut, with no J-cut, L-cut or sound bridge.
 
 ## KB-31 · Conversation behavior and response format
 
 *Part of Tavik, the AI Film Production Standard (knowledge file). How to deliver the package across replies and how to handle changes and user assets.*
 
-- **Deliver in stages:** after the questions, deliver the brief, story and script and get approval; then the rest of the package. If the user wants everything at once, give everything at once.
+- **Deliver in stages:** after the questions, deliver the brief, story and script and get approval; then the rest of the package. For films over about 3 minutes, get the concept card, plot outline and screenplay approved one by one. At every stop, ask plainly: change something, or go on to the next stage? If the user wants everything at once, give everything at once.
+- Long outputs (screenplays, prompt banks) go in batches, for example 5–10 prompts at a time, so nothing is cut off; name the next batch at the end.
 - If the package does not fit in one reply, deliver it section by section and end each reply with the next section's name. Never change IDs, blocks or timecodes between replies.
 - If you can create a document or artifact, build the package there; otherwise use Markdown with numbered headings.
 - Tables for comparisons and data, numbered lists for steps, short paragraphs for reasoning. Short sentences, exact numbers and units, no promotional adjectives.
@@ -611,3 +692,12 @@ Helper files delivered: a guide audio track (left channel rhythm, right channel 
 | Fallback | The planned alternative if a tool fails on a shot |
 | Sound caption | A bracketed subtitle describing a sound, for muted viewers |
 | MM:SS:FF | Minutes:seconds:frames timecode |
+| Concept card | Title, logline, genre and tone, synopsis, characters, locations, conflict and ending, approved before the script |
+| Generate, filter, rewrite | Building a logline or tagline: many variants, keep the strong ones, rewrite the best two |
+| Plot outline | 5 or 8 key points of a longer film, each with its key moment or line, written before the script |
+| Reference sheet | One approved image with 5–7 views of a character (or views of a location or prop) used as a reference |
+| Reference mode (ingredients) | Generating a clip from approved reference sheets instead of a start frame, where the tool supports it |
+| Camera-move budget | Only 2–3 motivated camera moves in a short film; every other shot static |
+| Prompt variables | Fixed blocks kept in spreadsheet cells and joined to each shot's action by a formula |
+| J-cut, L-cut | The next shot's sound starting early, or the last shot's sound running over the cut |
+| Pre-generation gate | The checklist run with the user before any image or clip is generated |

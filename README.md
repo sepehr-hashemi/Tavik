@@ -2,9 +2,9 @@
 
 **AI models have no memory. Tavik gives them one.**
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Sample: CC BY-NC-ND 4.0](https://img.shields.io/badge/Sample-CC%20BY--NC--ND%204.0-lightgrey.svg)](examples/FILM01_takhte-nard/LICENSE) ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-blue.svg)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE) [![Sample: CC BY-NC-ND 4.0](https://img.shields.io/badge/Sample-CC%20BY--NC--ND%204.0-lightgrey.svg)](examples/FILM01_takhte-nard/LICENSE) ![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-blue.svg)
 
-[فارسی](README.fa.md) · [How to use](HOW-TO-USE.md) · [Old vs new](OLD-VS-NEW.md) · [Sample package](examples/FILM01_takhte-nard/) · [Download ZIP](https://github.com/sepehr-hashemi/Tavik/archive/refs/heads/main.zip)
+[فارسی](README.fa.md) · [How to use](HOW-TO-USE.md) · [Old vs new](OLD-VS-NEW.md) · [Sample package](examples/FILM01_takhte-nard/) · [Changelog](CHANGELOG.md) · [Download ZIP](https://github.com/sepehr-hashemi/Tavik/archive/refs/heads/main.zip)
 
 Tavik is a production standard for making films with AI image, video, voice and music tools, written so that a large language model can run it. You give the instructions to Claude, ChatGPT, Gemini or any other assistant. It takes your idea, asks the few questions that matter, and returns a complete **production package**: a 20-section document you can follow step by step in Nano Banana, Google Flow, Suno, ElevenLabs, CapCut or whatever tools you use, without guessing at any step.
 
@@ -92,7 +92,7 @@ Most of the quality of an AI video is decided before anyone presses Generate. Im
 | Cuts off the beat, sound out of sync | Audio locked first; every cut and sound on a whole frame; tempos chosen so beats fall on whole frames |
 | Key information hidden under the Reels buttons | Pixel safe zone, fixed boxes for key elements, a thumbnail-size "squint test" |
 | Credits wasted on clips that get thrown away | Stills and an animatic approved before any video; versions budgeted; hero shots made first |
-| Mistakes discovered after publishing | Audit rounds with 11 simulations and 41 issue patterns from real productions |
+| Mistakes discovered after publishing | Audit rounds with 11 simulations and 45 issue patterns |
 
 ---
 
@@ -110,7 +110,7 @@ flowchart LR
     H --> I[Production package]
 ```
 
-1. **Intake.** The assistant restates your idea in one sentence and asks at most eight questions (purpose, platform, length, audience, style, dialogue, your tools, your assets and budget), each with a default. Say "you decide" and it proceeds with the defaults and lists its assumptions.
+1. **Intake.** The assistant first checks where you are starting from. With no idea yet, it proposes five ideas and builds a logline with you; with a raw idea, it develops a concept card for your approval. Then it restates the idea in one sentence and asks at most eight questions (purpose, platform, length, audience, style, dialogue, your tools, your assets and budget), each with a default. Say "you decide" and it proceeds with the defaults and lists its assumptions.
 2. **Build in stages.** Brief, story and script come first for your approval, then the rest of the package in pipeline order.
 3. **Audit.** Before delivery it reads the whole package, runs simulations, fixes what it finds and logs every issue with evidence.
 4. **Iterate.** Change anything and it updates every dependent section. Send it a generated image or clip and it checks it against that frame's acceptance criterion.
@@ -162,7 +162,7 @@ The short version is below. **[How to use Tavik](HOW-TO-USE.md)** has the step-b
 ### ChatGPT (Custom GPT), Gemini (Gem) and other assistants with knowledge files
 
 1. Create a custom assistant.
-2. Paste [`AI_Film_Production_Assistant_Short_Instructions.md`](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) (about 5,400 characters) into its instructions field.
+2. Paste [`AI_Film_Production_Assistant_Short_Instructions.md`](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) (about 6,700 characters) into its instructions field.
 3. Upload [`AI_Film_Production_Standard_Knowledge_File.md`](instructions/other-llms/AI_Film_Production_Standard_Knowledge_File.md) as a knowledge file. It is split into 34 self-contained sections (KB-00 to KB-33) so retrieval finds the right part.
 4. Describe your idea.
 
@@ -172,7 +172,7 @@ Use the Claude Project instructions file as the system prompt, or paste it at th
 
 ### What to type first
 
-Anything from one sentence to a full script works. For example: *"A 30-second reel for a small café: the first coffee of the morning, warm and quiet, for Instagram."* The assistant will confirm the idea, ask what is missing, and start with the brief. If you already have a script or a production document, ask it to **audit** the document first; it will return an issue table with evidence and then a corrected version.
+Anything from one sentence to a full script works. For example: *"A 30-second reel for a small café: the first coffee of the morning, warm and quiet, for Instagram."* The assistant will confirm the idea, ask what is missing, and start with the brief. No idea yet? Say so, with the genre, length and platform: the assistant proposes five ideas and their risks for AI production. For films longer than about three minutes it adds a concept card, a plot outline and a standard screenplay before the shot plan. If you already have a script or a production document, ask it to **audit** the document first; it will return an issue table with evidence and then a corrected version.
 
 ---
 
@@ -183,8 +183,9 @@ The full list has 22 rules. The ones that change results the most:
 - **Pipeline order.** Nothing is finalized before the stage before it is approved.
 - **Audio before picture.** Shot lengths are fixed by the locked audio.
 - **No video before the animatic is approved.** Stills are cheap; video is not.
-- **One approved keyframe per clip.** Never start from another clip's last frame; never more than two generations from the mother image.
+- **One approved keyframe per clip** (or approved reference sheets, in tools with a reference mode; hero shots always from a keyframe). Never start from a frame taken out of a generated clip; never more than two generations from the mother image.
 - **One action per clip.** "Walks in, turns, picks up a cup and speaks" is four shots.
+- **Every shot earns its place.** One stated reason per shot, edits of about 3–5 seconds, and only 2–3 motivated camera moves in a short film. Cutting a shot on paper is the cheapest edit.
 - **No text inside AI images.** Every image prompt ends with `No text anywhere.`
 - **Verbatim blocks.** Style and identity blocks, and every fixed project constraint, repeated word for word in every prompt where they apply.
 - **Frame-relative directions.** "Toward the right edge of the frame", never "his left".
@@ -201,7 +202,7 @@ The full list has 22 rules. The ones that change results the most:
 | --- | --- | --- | --- |
 | Quick | A reel or ad up to 20 s, no dialogue | 12 of the 20 sections | 1 |
 | Standard | 20–60 s, or short dialogue | All 20 sections at medium depth | 2 |
-| Full | Narrative film, client project, flagship portfolio piece | All 20 sections in full, keyframe table, helper files | 3 or more |
+| Full | Narrative film, film over about 3 minutes, client project, flagship portfolio piece | All 20 sections in full, keyframe table, helper files; for longer films also a concept card, plot outline and screenplay | 3 or more |
 
 ---
 
@@ -223,7 +224,7 @@ Every round: read the whole package → find issues → simulate → fix and upd
 | Cut list | Gaps, overlaps, angle changes missing from the cut table, subtitles crossing cuts |
 | Change tracking | Tables and checklists still describing an old version |
 
-The knowledge file also lists 41 issue patterns, each a real mistake from FILM01, generalized so the assistant can look for it in any project.
+The knowledge file also lists 45 issue patterns: 41 real mistakes from FILM01 and 4 common planning errors, generalized so the assistant can look for them in any project.
 
 ---
 
@@ -268,6 +269,8 @@ Tavik/
 ├── OLD-VS-NEW.fa.md              The same in Persian (original)
 ├── LICENSE                       CC BY 4.0 (the method)
 ├── CITATION.cff                  How to cite Tavik
+├── CHANGELOG.md                  What changed in each version
+├── tools/                        Script that rebuilds the knowledge file
 ├── instructions/
 │   ├── claude-project/
 │   │   └── AI_Film_Production_Assistant_Claude_Project_Instructions.md
@@ -329,4 +332,4 @@ Tavik by Sepehr Hashemi, https://github.com/sepehr-hashemi/Tavik, licensed under
 
 Use the **Cite this repository** button on the repository page for academic formats.
 
-Product names such as Claude, ChatGPT, Gemini, Nano Banana, Google Flow, Suno, ElevenLabs and CapCut belong to their owners. They are mentioned only as examples of tools; Tavik is not affiliated with or endorsed by any of them.
+Product names such as Claude, ChatGPT, Gemini, Nano Banana, Google Flow, Veo, Kling, Seedance, Sora, Runway, Grok, Suno, ElevenLabs, CapCut, Google Sheets, Notion and Airtable belong to their owners. They are mentioned only as examples of tools; Tavik is not affiliated with or endorsed by any of them.
