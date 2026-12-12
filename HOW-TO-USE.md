@@ -23,9 +23,9 @@ This page gets you from zero to your first production package in about five minu
 
 | You use | Copy this | Into | Size |
 | --- | --- | --- | --- |
-| Claude (Projects) | [Claude Project instructions](instructions/claude-project/AI_Film_Production_Assistant_Claude_Project_Instructions.md) | The project's instructions | about 40,000 characters |
-| ChatGPT (custom GPT or project), Gemini (Gem), or any assistant with a short instructions field and file uploads | [Short instructions](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) **and** [Knowledge file](instructions/other-llms/AI_Film_Production_Standard_Knowledge_File.md) | Instructions field (short file) and knowledge or files (knowledge file) | about 5,400 and 49,500 characters |
-| An API, or a normal chat with no custom assistant | [Claude Project instructions](instructions/claude-project/AI_Film_Production_Assistant_Claude_Project_Instructions.md) | The system prompt, or the first message | about 40,000 characters |
+| Claude (Projects) | [Claude Project instructions](instructions/claude-project/AI_Film_Production_Assistant_Claude_Project_Instructions.md) | The project's instructions | about 51,000 characters |
+| ChatGPT (custom GPT or project), Gemini (Gem), or any assistant with a short instructions field and file uploads | [Short instructions](instructions/other-llms/AI_Film_Production_Assistant_Short_Instructions.md) **and** [Knowledge file](instructions/other-llms/AI_Film_Production_Standard_Knowledge_File.md) | Instructions field (short file) and knowledge or files (knowledge file) | about 6,700 and 62,000 characters |
+| An API, or a normal chat with no custom assistant | [Claude Project instructions](instructions/claude-project/AI_Film_Production_Assistant_Claude_Project_Instructions.md) | The system prompt, or the first message | about 51,000 characters |
 
 The short instructions fit under the 8,000-character limit that ChatGPT custom GPTs have. They tell the assistant to look up the details in the knowledge file, which is split into 34 numbered sections (KB-00 to KB-33) so that file search finds the right part.
 
@@ -126,13 +126,19 @@ Platform: [Instagram Reels / YouTube Shorts / TikTok / other]. Length: [seconds]
 Start with the intake questions.
 ```
 
+**No idea yet**
+
+```text
+I want to make a [genre] film of about [length] for [platform], but I have no idea yet. Suggest five ideas with their risks for AI production.
+```
+
 **Let the assistant decide the details**
 
 ```text
 You decide everything I have not specified. Use the defaults and list your assumptions.
 ```
 
-**Choose how deep to go** (Quick: up to 20 s, no dialogue; Standard: 20–60 s or short dialogue; Full: narrative film or client work)
+**Choose how deep to go** (Quick: up to 20 s, no dialogue; Standard: 20–60 s or short dialogue; Full: narrative film, a film over about 3 minutes, or client work)
 
 ```text
 Use the [Quick / Standard / Full] level.
@@ -162,8 +168,8 @@ You can write in any language. The assistant answers in your language and always
 
 ## 5. Working through the package
 
-1. **Intake.** The assistant restates your idea in one sentence and asks up to eight questions, each with a default.
-2. **Brief, story, script.** It shows you these first. Approve them or ask for changes.
+1. **Intake.** The assistant checks where you are starting from (no idea, a raw idea or a finished one), restates the idea in one sentence and asks up to eight questions, each with a default. With no idea yet, it first proposes five ideas and builds the logline with you.
+2. **Brief, story, script.** It shows you these first. Approve them or ask for changes. For films over about three minutes it goes one step at a time: concept card, plot outline, screenplay, then the two-column script.
 3. **The rest of the package,** in pipeline order: reference audio and rhythm grid, visual bible, characters, location, frame and safe zone, keyframes and animatic, shot list, prompt bank, plan and budget, dialogue, editing, color, sound, quality control, publishing, ethics, checklist.
 4. **Audit.** Before it hands over the package, it reads it end to end, runs simulations and fixes what it finds. The log comes with the package.
 5. **Make the film.** Follow the production plan in section 12. Generate stills first, approve the animatic, then generate video. Bring results back to the chat to check them.
